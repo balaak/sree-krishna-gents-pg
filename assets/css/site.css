@@ -401,15 +401,60 @@ section.block { padding: 80px 0; }
   position: relative;
   overflow: hidden;
 }
+.room .photo img {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.room .photo::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(11,22,41,0.55), transparent 48%);
+}
 .room .photo::after {
   content: attr(data-label);
-  position: absolute; left: 16px; bottom: 16px;
+  position: absolute; left: 16px; bottom: 16px; z-index: 2;
   font-family: var(--font-display); font-style: italic; font-size: 12px;
-  color: rgba(255,255,255, 0.75);
+  color: rgba(255,255,255, 0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.55);
 }
 .room .photo.r1 { background: linear-gradient(150deg, var(--clay-300), var(--clay-700)); }
 .room .photo.r2 { background: linear-gradient(150deg, var(--sage-300), var(--sage-700)); }
 .room .photo.r3 { background: linear-gradient(150deg, var(--walnut-300), var(--walnut-700)); }
+
+/* ── Gallery ─────────────────────────────────────────────── */
+.gallery .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+@media (min-width: 760px) {
+  .gallery .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+}
+.gallery .gphoto {
+  position: relative; margin: 0;
+  border-radius: 16px; overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+.gallery .gphoto.wide { grid-column: 1 / -1; aspect-ratio: 16/9; }
+@media (min-width: 760px) {
+  .gallery .gphoto.wide { aspect-ratio: 16/6; }
+}
+.gallery .gphoto img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.gallery .gphoto:hover img { transform: scale(1.04); }
+.gallery .gphoto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(11,22,41,0.55), transparent 52%);
+}
+.gallery .gphoto figcaption {
+  position: absolute; left: 14px; bottom: 12px; z-index: 2;
+  color: rgba(255,255,255, 0.92);
+  font-family: var(--font-display); font-style: italic; font-size: 13px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+}
 
 .room .body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .room .tag {
